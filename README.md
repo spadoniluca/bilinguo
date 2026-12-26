@@ -1,0 +1,47 @@
+# Bilinguo
+
+Giochi per imparare l'inglese. Funziona offline, senza pubblicità e senza pagamenti.
+
+## Primo avvio
+
+Dentro questa cartella (il nome deve restare `bilinguo`):
+
+```
+flutter create --org com.spadoniluca --platforms=android .
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
+
+`flutter create` aggiunge i file Android mancanti e non sovrascrive quelli già presenti.
+
+## APK
+
+```
+flutter build apk --release
+```
+
+Il file esce in `build/app/outputs/flutter-apk/app-release.apk`.
+
+## Aggiornare le frasi senza rifare l'APK
+
+L'app legge da GitHub, ramo `main`, la cartella `assets/content`. Il repository deve essere pubblico.
+
+1. Modifica `assets/content/phrases.json`.
+2. Alza di uno `version` in `phrases.json` **e** in `version.json`.
+3. Fai commit e push su `main`.
+
+L'app controlla a ogni avvio, oppure con il pulsante in alto a destra. GitHub può impiegare qualche minuto a mostrare la versione nuova.
+Se il file è rotto o manca la rete, restano le frasi di prima.
+
+## Voce
+
+Usa il motore vocale di Android e solo le voci inglesi già installate nel telefono. Nessun testo va in rete.
+
+## Dove sono le cose
+
+- `lib/core`: frasi, aggiornamento, voce, record
+- `lib/games/game_catalog.dart`: elenco dei giochi; uno nuovo si collega qui
+- `lib/games/pizza`: il primo gioco (regole in `pizza_engine.dart`, schermata in `pizza_screen.dart`)
+- `test`: prove automatiche
