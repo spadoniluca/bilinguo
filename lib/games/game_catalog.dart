@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/phrase.dart';
 import '../core/services.dart';
+import 'falling/falling_screen.dart';
 import 'pizza/pizza_screen.dart';
 import 'runner/runner_screen.dart';
 
@@ -34,11 +35,13 @@ final gameCatalog = <GameInfo>[
     emoji: '🍕',
     builder: (services, level) => PizzaScreen(services: services, level: level),
   ),
-  const GameInfo(
+  GameInfo(
     id: 'falling',
     title: 'Pioggia di parole',
     tagline: 'Prendi le parole al volo, in ordine',
     emoji: '🌧️',
+    builder: (services, level) =>
+        FallingScreen(services: services, level: level),
   ),
   GameInfo(
     id: 'runner',
