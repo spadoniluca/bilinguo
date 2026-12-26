@@ -6,6 +6,7 @@ import 'package:bilinguo/core/content_repository.dart';
 import 'package:bilinguo/core/phrase.dart';
 import 'package:bilinguo/core/speech_service.dart';
 import 'package:bilinguo/games/pizza/pizza_engine.dart';
+import 'package:bilinguo/games/runner/runner_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:http/http.dart' as http;
@@ -51,6 +52,46 @@ void main() {
       }
       expect(e.isOver, isTrue);
       expect(e.mistakes, hasLength(3));
+    });
+  });
+
+  group('regole di Corri!', () {
+    RunnerEngine engine(Level level) => RunnerEngine(
+          words: PhraseBook.parse(bundled()).wordsByLevel(level),
+          level: level,
+          random: Random(1),
+        );
+
+    test('ogni cancello ha tre parole diverse e una sola giusta', () {
+      for (final level in Level.values) {
+        final e = engine(level);
+        for (var i = 0; i < 200; i++) {
+          final s = e.next();
+          expect(s.lanes.toSet(), hasLength(3), reason: s.word.italian);
+          expect(s.lanes.where((w) => w == s.word.english), hasLength(1));
+        }
+      }
+    });
+
+    test('la corsia decide se si passa e si accelera', () {
+      final e = engine(Level.easy);
+      final start = e.segmentTime;
+      e.next();
+      e.moveTo(e.segment.lanes.indexOf(e.segment.word.english));
+      expect(e.passGate(), isTrue);
+      expect(e.score, 10);
+      expect(e.segmentTime, lessThan(start));
+      e.next();
+      e.moveTo((e.segment.lanes.indexOf(e.segment.word.english) + 1) % 3);
+      expect(e.passGate(), isFalse);
+      expect(e.lives, 2);
+    });
+
+    test('non si esce di strada', () {
+      final e = engine(Level.easy)..moveTo(9);
+      expect(e.lane, 2);
+      e.moveTo(-1);
+      expect(e.lane, 0);
     });
   });
 

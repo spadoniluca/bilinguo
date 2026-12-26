@@ -52,14 +52,46 @@ class Phrase {
   }
 }
 
+/// Una parola italiana con la sua traduzione.
+class Word {
+  const Word({
+    required this.level,
+    required this.topic,
+    required this.italian,
+    required this.english,
+    this.wrong = const [],
+  });
+
+  final Level level;
+  final String topic;
+  final String italian;
+  final String english;
+
+  /// Se vuota, le parole sbagliate si pescano dallo stesso argomento.
+  final List<String> wrong;
+
+  factory Word.fromJson(Map<String, dynamic> json) => Word(
+        level: Level.values.byName(json['level'] as String),
+        topic: json['topic'] as String,
+        italian: json['it'] as String,
+        english: json['en'] as String,
+        wrong: ((json['wrong'] as List?) ?? const []).cast<String>().toList(),
+      );
+}
+
 class PhraseBook {
-  const PhraseBook({required this.version, required this.phrases});
+  const PhraseBook(
+      {required this.version, required this.phrases, required this.words});
 
   final int version;
   final List<Phrase> phrases;
+  final List<Word> words;
 
   List<Phrase> byLevel(Level level) =>
       phrases.where((p) => p.level == level).toList();
+
+  List<Word> wordsByLevel(Level level) =>
+      words.where((w) => w.level == level).toList();
 
   /// Lancia un errore se il JSON e' rotto o manca un livello.
   factory PhraseBook.parse(String source) {
@@ -69,10 +101,24 @@ class PhraseBook {
       phrases: (json['phrases'] as List)
           .map((e) => Phrase.fromJson(e as Map<String, dynamic>))
           .toList(),
+      words: (json['words'] as List)
+          .map((e) => Word.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
     for (final level in Level.values) {
       if (book.byLevel(level).isEmpty) {
         throw FormatException('Nessuna frase per il livello ${level.name}');
+      }
+      final words = book.wordsByLevel(level);
+      if (words.isEmpty) {
+        throw FormatException('Nessuna parola per il livello ${level.name}');
+      }
+      for (final word in words) {
+        final sameTopic = words.where((w) => w.topic == word.topic).length;
+        if (word.wrong.contains(word.english) ||
+            (word.wrong.length < 2 && sameTopic < 3)) {
+          throw FormatException('Parola non valida: ${word.italian}');
+        }
       }
     }
     return book;

@@ -6,14 +6,12 @@ import 'package:flutter/services.dart';
 
 import '../../core/phrase.dart';
 import '../../core/services.dart';
+import '../shared/game_widgets.dart';
 import 'pizza_engine.dart';
 
 enum _Stage { reading, playing, feedback, over }
 
-const _green = Color(0xFF1B8A4B);
-const _red = Color(0xFFC62828);
 const _optionColors = [Color(0xFFFFC93C), Color(0xFF7FD8E8)];
-const _ink = Color(0xFF1D1B3A);
 
 class PizzaScreen extends StatefulWidget {
   const PizzaScreen({super.key, required this.services, required this.level});
@@ -131,29 +129,15 @@ class _PizzaScreenState extends State<PizzaScreen>
   }
 
   Widget _buildGame() {
-    final lives = _engine.lives;
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
-          Row(
-            children: [
-              Semantics(
-                label: 'Vite: $lives',
-                excludeSemantics: true,
-                child: Text(
-                  '❤️' * lives + '🖤' * (PizzaEngine.startingLives - lives),
-                  style: const TextStyle(fontSize: 22),
-                ),
-              ),
-              const Spacer(),
-              if (_engine.multiplier > 1)
-                Text('🔥 x${_engine.multiplier}   ',
-                    style: const TextStyle(fontSize: 20)),
-              Text('${_engine.score}',
-                  style: const TextStyle(
-                      fontSize: 28, fontWeight: FontWeight.w900)),
-            ],
+          GameHud(
+            lives: _engine.lives,
+            maxLives: PizzaEngine.startingLives,
+            multiplier: _engine.multiplier,
+            score: _engine.score,
           ),
           const SizedBox(height: 12),
           AnimatedBuilder(
@@ -191,7 +175,7 @@ class _PizzaScreenState extends State<PizzaScreen>
             TextSpan(
               text: answered ? phrase.answer : '_____',
               style: TextStyle(
-                  color: answered ? (_wasRight ? _green : _red) : null),
+                  color: answered ? (_wasRight ? gameGreen : gameRed) : null),
             ),
             TextSpan(text: parts.last),
           ]),
@@ -224,7 +208,7 @@ class _PizzaScreenState extends State<PizzaScreen>
       style: TextStyle(
           fontSize: 36,
           fontWeight: FontWeight.w900,
-          color: _wasRight ? _green : _red),
+          color: _wasRight ? gameGreen : gameRed),
     );
   }
 
@@ -259,45 +243,16 @@ class _PizzaScreenState extends State<PizzaScreen>
   }
 
   Widget _buildResults() {
-    final mistakes = _engine.mistakes;
-    final speech = widget.services.speech;
-    return ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        Text(_newRecord ? 'Nuovo record! 🏆' : 'Partita finita',
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800)),
-        Text('${_engine.score}',
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 72, fontWeight: FontWeight.w900)),
-        Text(
-          'Serie migliore: ${_engine.bestStreak}   ·   '
-          'Record: ${widget.services.scores.best('pizza', widget.level)}',
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 24),
-        FilledButton(
-          onPressed: _newGame,
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(60)),
-          child: const Text('Gioca ancora', style: TextStyle(fontSize: 20)),
-        ),
-        const SizedBox(height: 24),
-        const Text('Da ripassare',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-        for (final phrase in mistakes)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(phrase.full),
-            subtitle: Text(phrase.italian),
-            trailing: speech.isAvailable
-                ? IconButton(
-                    tooltip: 'Ascolta',
-                    icon: const Icon(Icons.volume_up),
-                    onPressed: () => speech.say(phrase.full),
-                  )
-                : null,
-          ),
+    return GameResults(
+      score: _engine.score,
+      best: widget.services.scores.best('pizza', widget.level),
+      bestStreak: _engine.bestStreak,
+      newRecord: _newRecord,
+      review: [
+        for (final p in _engine.mistakes) ReviewItem(p.full, p.italian),
       ],
+      speech: widget.services.speech,
+      onReplay: _newGame,
     );
   }
 }
@@ -326,12 +281,12 @@ class _WordButton extends StatelessWidget {
           decoration: BoxDecoration(
             color: color,
             borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: _ink, width: 3),
+            border: Border.all(color: gameInk, width: 3),
           ),
           child: FittedBox(
             child: Text(word,
                 style: const TextStyle(
-                    fontSize: 28, fontWeight: FontWeight.w900, color: _ink)),
+                    fontSize: 28, fontWeight: FontWeight.w900, color: gameInk)),
           ),
         ),
       ),

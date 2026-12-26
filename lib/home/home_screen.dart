@@ -96,7 +96,8 @@ class _HomeScreenState extends State<HomeScreen> {
             builder: (_, __) {
               final book = services.content.book;
               return Text(
-                '${book.phrases.length} frasi · versione ${book.version}',
+                '${book.phrases.length} frasi · ${book.words.length} parole · '
+                'versione ${book.version}',
                 textAlign: TextAlign.center,
               );
             },

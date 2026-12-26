@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/phrase.dart';
 import '../core/services.dart';
 import 'pizza/pizza_screen.dart';
+import 'runner/runner_screen.dart';
 
 typedef GameBuilder = Widget Function(Services services, Level level);
 
@@ -39,11 +40,13 @@ final gameCatalog = <GameInfo>[
     tagline: 'Prendi le parole al volo, in ordine',
     emoji: '🌧️',
   ),
-  const GameInfo(
+  GameInfo(
     id: 'runner',
     title: 'Corri!',
     tagline: 'Cambia corsia sulla traduzione giusta',
     emoji: '🏃',
+    builder: (services, level) =>
+        RunnerScreen(services: services, level: level),
   ),
   const GameInfo(
     id: 'duel',

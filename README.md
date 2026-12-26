@@ -43,5 +43,7 @@ Usa il motore vocale di Android e solo le voci inglesi già installate nel telef
 
 - `lib/core`: frasi, aggiornamento, voce, record
 - `lib/games/game_catalog.dart`: elenco dei giochi; uno nuovo si collega qui
+- `lib/games/runner`: la corsa con le corsie; usa le parole (`words`) di `phrases.json`
+- `lib/games/shared`: punteggio e schermata finale, comuni a tutti i giochi
 - `lib/games/pizza`: il primo gioco (regole in `pizza_engine.dart`, schermata in `pizza_screen.dart`)
 - `test`: prove automatiche
