@@ -79,7 +79,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 subtitle: Text(game.tagline),
                 trailing: Text(game.builder == null
                     ? 'In arrivo'
-                    : '🏆 ${services.scores.best(game.id, _level)}'),
+                    : game.twoPlayers
+                        ? '👥 in due'
+                        : '🏆 ${services.scores.best(game.id, _level)}'),
                 onTap: game.builder == null ? null : () => _open(game),
               ),
             ),
@@ -97,7 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
               final book = services.content.book;
               return Text(
                 '${book.phrases.length} frasi · ${book.words.length} parole · '
-                'versione ${book.version}',
+                '${book.pictures.length} immagini · versione ${book.version}',
                 textAlign: TextAlign.center,
               );
             },

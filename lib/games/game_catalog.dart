@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/phrase.dart';
 import '../core/services.dart';
+import 'duel/duel_screen.dart';
 import 'falling/falling_screen.dart';
 import 'pizza/pizza_screen.dart';
 import 'runner/runner_screen.dart';
@@ -15,6 +16,7 @@ class GameInfo {
     required this.tagline,
     required this.emoji,
     this.builder,
+    this.twoPlayers = false,
   });
 
   final String id;
@@ -24,6 +26,9 @@ class GameInfo {
 
   /// Null finche' il gioco non e' pronto.
   final GameBuilder? builder;
+
+  /// Si gioca in due: non c'e' un record da mostrare.
+  final bool twoPlayers;
 }
 
 /// Per aggiungere un gioco basta scrivere la schermata e collegarla qui.
@@ -51,11 +56,13 @@ final gameCatalog = <GameInfo>[
     builder: (services, level) =>
         RunnerScreen(services: services, level: level),
   ),
-  const GameInfo(
+  GameInfo(
     id: 'duel',
     title: 'Sfida a due',
     tagline: 'Metà schermo a testa, vince il più veloce',
     emoji: '⚔️',
+    twoPlayers: true,
+    builder: (services, level) => DuelScreen(services: services, level: level),
   ),
   const GameInfo(
     id: 'egypt',
