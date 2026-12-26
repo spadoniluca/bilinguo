@@ -125,12 +125,22 @@ void main() {
       expect(find.text('Pronti…'), findsOneWidget);
       await tester.pump(const Duration(milliseconds: 1800));
 
-      // Nessun tocco: tre parole a terra e arriva la schermata finale.
+      final phrase = services.content.book
+          .byLevel(Level.easy)
+          .firstWhere((p) => find.text(p.italian).evaluate().isNotEmpty);
+      final first = find.text(FallingEngine.split(phrase.full).first);
+      while (first.evaluate().isEmpty || tester.getCenter(first.first).dy < 300) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await tester.tap(first.first);
+
+      // Poi nessun tocco: tre parole a terra e arriva la schermata finale.
       for (var i = 0; i < 1500; i++) {
         await tester.pump(const Duration(milliseconds: 50));
         if (find.text('Gioca ancora').evaluate().isNotEmpty) break;
       }
       expect(find.text('Da ripassare'), findsOneWidget);
+      expect(services.scores.best('falling', Level.easy), 5);
 
       await tester.tap(find.text('Gioca ancora'));
       await tester.pump();

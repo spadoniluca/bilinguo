@@ -46,6 +46,7 @@ Usa il motore vocale di Android e solo le voci inglesi già installate nel telef
 - `lib/games/runner`: la corsa con le corsie; usa le parole (`words`) di `phrases.json`
 - `lib/games/falling`: la pioggia di parole; usa le frasi (`phrases`) di `phrases.json`
 - `lib/games/duel`: la sfida a due; usa le frasi con immagine (`pictures`) di `phrases.json`, almeno 4 per argomento
+- `lib/games/egypt`: la tomba del faraone; usa gli enigmi (`enigmas`) di `phrases.json`. Ogni partita pesca un enigma per stanza (`room`)
 - `lib/games/shared`: punteggio e schermata finale, comuni a tutti i giochi
 - `lib/games/pizza`: il primo gioco (regole in `pizza_engine.dart`, schermata in `pizza_screen.dart`)
 - `test`: prove automatiche

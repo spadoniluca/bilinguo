@@ -54,7 +54,8 @@ class GameResults extends StatelessWidget {
     super.key,
     required this.score,
     required this.best,
-    required this.bestStreak,
+    this.bestStreak,
+    this.title = 'Partita finita',
     required this.newRecord,
     required this.review,
     required this.speech,
@@ -63,7 +64,10 @@ class GameResults extends StatelessWidget {
 
   final int score;
   final int best;
-  final int bestStreak;
+
+  /// Null nei giochi senza serie.
+  final int? bestStreak;
+  final String title;
   final bool newRecord;
   final List<ReviewItem> review;
   final SpeechService speech;
@@ -74,13 +78,16 @@ class GameResults extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
-        Text(newRecord ? 'Nuovo record! 🏆' : 'Partita finita',
+        Text(newRecord ? '$title\nNuovo record! 🏆' : title,
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800)),
         Text('$score',
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 72, fontWeight: FontWeight.w900)),
-        Text('Serie migliore: $bestStreak   ·   Record: $best',
+        Text(
+            bestStreak == null
+                ? 'Record: $best'
+                : 'Serie migliore: $bestStreak   ·   Record: $best',
             textAlign: TextAlign.center),
         const SizedBox(height: 24),
         FilledButton(
@@ -89,8 +96,9 @@ class GameResults extends StatelessWidget {
           child: const Text('Gioca ancora', style: TextStyle(fontSize: 20)),
         ),
         const SizedBox(height: 24),
-        const Text('Da ripassare',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+        if (review.isNotEmpty)
+          const Text('Da ripassare',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
         for (final item in review)
           ListTile(
             contentPadding: EdgeInsets.zero,

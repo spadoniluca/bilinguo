@@ -106,12 +106,80 @@ class Picture {
       );
 }
 
+enum EnigmaKind { choice, symbols, code, letters, sentence }
+
+/// Un enigma della tomba: si risolve toccando le tessere nell'ordine giusto.
+class Enigma {
+  const Enigma({
+    required this.id,
+    required this.level,
+    required this.room,
+    required this.title,
+    required this.emoji,
+    required this.kind,
+    required this.text,
+    required this.tiles,
+    required this.answer,
+    required this.hint,
+    required this.italian,
+    this.spoken = false,
+  });
+
+  static const digits = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+
+  final String id;
+  final Level level;
+
+  /// Le stanze si attraversano in ordine, da 1 in su.
+  final int room;
+  final String title;
+  final String emoji;
+  final EnigmaKind kind;
+  final String text;
+  final List<String> tiles;
+  final List<String> answer;
+  final String hint;
+  final String italian;
+
+  /// Il testo si ascolta invece di leggerlo.
+  final bool spoken;
+
+  factory Enigma.fromJson(Map<String, dynamic> json) {
+    List<String> strings(String key) =>
+        (json[key] as List).cast<String>().toList();
+    final kind = EnigmaKind.values.byName(json['kind'] as String);
+    final enigma = Enigma(
+      id: json['id'] as String,
+      level: Level.values.byName(json['level'] as String),
+      room: json['room'] as int,
+      title: json['title'] as String,
+      emoji: json['emoji'] as String,
+      kind: kind,
+      text: json['text'] as String,
+      tiles: kind == EnigmaKind.code ? digits : strings('tiles'),
+      answer: strings('answer'),
+      hint: json['hint'] as String,
+      italian: json['it'] as String,
+      spoken: (json['spoken'] as bool?) ?? false,
+    );
+    // Le cifre si possono ripetere, le altre tessere si usano una volta.
+    final left = [...enigma.tiles];
+    final solvable = enigma.answer.every(
+        kind == EnigmaKind.code ? enigma.tiles.contains : left.remove);
+    if (enigma.answer.isEmpty || !solvable) {
+      throw FormatException('Enigma non valido: ${enigma.id}');
+    }
+    return enigma;
+  }
+}
+
 class PhraseBook {
   const PhraseBook({
     required this.version,
     required this.phrases,
     required this.words,
     required this.pictures,
+    required this.enigmas,
   });
 
   /// Immagini mostrate insieme nella sfida a due.
@@ -121,6 +189,7 @@ class PhraseBook {
   final List<Phrase> phrases;
   final List<Word> words;
   final List<Picture> pictures;
+  final List<Enigma> enigmas;
 
   List<Phrase> byLevel(Level level) =>
       phrases.where((p) => p.level == level).toList();
@@ -130,6 +199,9 @@ class PhraseBook {
 
   List<Picture> picturesByLevel(Level level) =>
       pictures.where((p) => p.level == level).toList();
+
+  List<Enigma> enigmasByLevel(Level level) =>
+      enigmas.where((e) => e.level == level).toList();
 
   /// Lancia un errore se il JSON e' rotto o manca un livello.
   factory PhraseBook.parse(String source) {
@@ -144,6 +216,9 @@ class PhraseBook {
           .toList(),
       pictures: (json['pictures'] as List)
           .map((e) => Picture.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      enigmas: (json['enigmas'] as List)
+          .map((e) => Enigma.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
     for (final level in Level.values) {
@@ -160,6 +235,11 @@ class PhraseBook {
             (word.wrong.length < 2 && sameTopic < 3)) {
           throw FormatException('Parola non valida: ${word.italian}');
         }
+      }
+      final rooms = book.enigmasByLevel(level).map((e) => e.room).toSet();
+      if (rooms.isEmpty ||
+          !List.generate(rooms.length, (i) => i + 1).every(rooms.contains)) {
+        throw FormatException('Manca una stanza per il livello ${level.name}');
       }
       final pictures = book.picturesByLevel(level);
       if (pictures.isEmpty) {

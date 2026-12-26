@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/phrase.dart';
 import '../core/services.dart';
 import 'duel/duel_screen.dart';
+import 'egypt/tomb_screen.dart';
 import 'falling/falling_screen.dart';
 import 'pizza/pizza_screen.dart';
 import 'runner/runner_screen.dart';
@@ -64,10 +65,11 @@ final gameCatalog = <GameInfo>[
     twoPlayers: true,
     builder: (services, level) => DuelScreen(services: services, level: level),
   ),
-  const GameInfo(
+  GameInfo(
     id: 'egypt',
     title: 'La tomba del faraone',
     tagline: 'Risolvi gli enigmi ed esci dalla piramide',
     emoji: '🔺',
+    builder: (services, level) => TombScreen(services: services, level: level),
   ),
 ];
