@@ -2,6 +2,11 @@
 
 Giochi per imparare l'inglese. Funziona offline, senza pubblicità e senza pagamenti.
 
+## Installare l'app
+
+Dal browser del telefono Android: [scarica Bilinguo.apk](https://github.com/spadoniluca/bilinguo/raw/apk/Bilinguo.apk), poi apri il file e consenti l'installazione.
+L'APK sta nel ramo `apk`, separato da `main`, e si sostituisce a ogni nuova versione.
+
 ## Primo avvio
 
 Dentro questa cartella (il nome deve restare `bilinguo`):
