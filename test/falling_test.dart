@@ -42,7 +42,8 @@ void main() {
     test('chi prende sempre quella giusta finisce tutte le frasi', () {
       for (final level in Level.values) {
         final e = engine(level);
-        for (var n = 0; n < 60; n++) {
+        final total = PhraseBook.parse(bundled()).byLevel(level).length;
+        for (var n = 0; n < total; n++) {
           while (!e.phraseComplete) {
             final d = waitFor(e, (d) => same(d.word, e.needed));
             expect(e.tap(d), isNot(Catch.wrong));
@@ -57,7 +58,7 @@ void main() {
           e.next();
         }
         expect(e.lives, FallingEngine.startingLives);
-        expect(e.phrasesDone, 60);
+        expect(e.phrasesDone, total);
       }
     });
 

@@ -157,8 +157,12 @@ void main() {
     });
     tearDown(Hive.close);
 
-    for (final level in Level.values) {
-      testWidgets('dalla prima stanza all\'uscita, ${level.label}',
+    // Gli enigmi sono a caso: piu' partite per provarne di diversi.
+    for (final (level, n) in [
+      for (final level in Level.values)
+        for (var n = 1; n <= 8; n++) (level, n),
+    ]) {
+      testWidgets('dalla prima stanza all\'uscita, ${level.label} $n',
           (tester) async {
         // Schermo piccolo: se qualcosa non ci sta, il test fallisce.
         tester.view.physicalSize = const Size(1080, 1920);

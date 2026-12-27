@@ -26,6 +26,20 @@ void main() {
     expect(book.phrases.map((p) => p.id).toSet().length, book.phrases.length);
   });
 
+  test('nei contenuti non ci sono doppioni', () {
+    final book = PhraseBook.parse(bundled());
+    void unique(Iterable<String> items) {
+      final seen = <String>{};
+      expect(items.where((i) => !seen.add(i.toLowerCase())), isEmpty);
+    }
+
+    unique(book.phrases.map((p) => p.full));
+    unique(book.words.map((w) => '${w.level.name} ${w.italian}'));
+    unique(book.words.map((w) => '${w.level.name} ${w.topic} ${w.english}'));
+    unique(book.pictures.map((p) => '${p.level.name} ${p.topic} ${p.emoji}'));
+    unique(book.enigmas.map((e) => e.id));
+  });
+
   group('regole di Pizza o cacca', () {
     PizzaEngine engine(Level level) => PizzaEngine(
           phrases: PhraseBook.parse(bundled()).byLevel(level),
