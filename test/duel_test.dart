@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:bilinguo/core/content_repository.dart';
 import 'package:bilinguo/core/phrase.dart';
+import 'package:bilinguo/core/reward_bank.dart';
 import 'package:bilinguo/core/services.dart';
 import 'package:bilinguo/core/speech_service.dart';
 import 'package:bilinguo/games/duel/duel_engine.dart';
@@ -79,6 +80,9 @@ void main() {
         speech: SpeechService(),
         scores:
             ScoreStore(await Hive.openBox<int>('scores', bytes: Uint8List(0))),
+        rewards: RewardBank(
+            await Hive.openBox<int>('rewards', bytes: Uint8List(0)),
+            rules: () => const RewardRules()),
       );
     });
     tearDown(Hive.close);
@@ -108,9 +112,10 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 1500));
       }
-      expect(find.text('You win!'), findsOneWidget);
-      expect(tester.getCenter(find.text('You win!')).dy,
-          lessThan(tester.getCenter(find.text('Well played!')).dy));
+      expect(services.rewards.points, 50);
+      expect(find.textContaining('You win!'), findsOneWidget);
+      expect(tester.getCenter(find.textContaining('You win!')).dy,
+          lessThan(tester.getCenter(find.textContaining('Well played!')).dy));
 
       await tester.tap(find.text('Rematch'));
       await tester.pump();

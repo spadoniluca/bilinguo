@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/reward_bank.dart';
 import '../../core/speech_service.dart';
 
 const gameGreen = Color(0xFF1B8A4B);
@@ -48,6 +49,22 @@ class ReviewItem {
   final String italian;
 }
 
+/// Punti messi da parte con la partita e minuti raggiunti.
+class RewardSummary extends StatelessWidget {
+  const RewardSummary({super.key, required this.rewards});
+  final RewardBank rewards;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      '+${rewards.lastEarned} points  →  ⏱️ ${rewards.minutes} min'
+      '${rewards.limitReached ? '\nThat is all for today!' : ''}',
+      textAlign: TextAlign.center,
+      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+    );
+  }
+}
+
 /// Schermata di fine partita, uguale per tutti i giochi.
 class GameResults extends StatelessWidget {
   const GameResults({
@@ -57,6 +74,7 @@ class GameResults extends StatelessWidget {
     this.bestStreak,
     this.title = 'Game over',
     required this.newRecord,
+    required this.rewards,
     required this.review,
     required this.speech,
     required this.onReplay,
@@ -69,6 +87,7 @@ class GameResults extends StatelessWidget {
   final int? bestStreak;
   final String title;
   final bool newRecord;
+  final RewardBank rewards;
   final List<ReviewItem> review;
   final SpeechService speech;
   final VoidCallback onReplay;
@@ -89,7 +108,9 @@ class GameResults extends StatelessWidget {
                 ? 'Best: $best'
                 : 'Best streak: $bestStreak   ·   Best: $best',
             textAlign: TextAlign.center),
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
+        RewardSummary(rewards: rewards),
+        const SizedBox(height: 16),
         FilledButton(
           onPressed: onReplay,
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(60)),

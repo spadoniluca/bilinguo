@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:bilinguo/core/content_repository.dart';
 import 'package:bilinguo/core/phrase.dart';
+import 'package:bilinguo/core/reward_bank.dart';
 import 'package:bilinguo/core/services.dart';
 import 'package:bilinguo/core/speech_service.dart';
 import 'package:bilinguo/games/falling/falling_engine.dart';
@@ -112,6 +113,9 @@ void main() {
         speech: SpeechService(),
         scores:
             ScoreStore(await Hive.openBox<int>('scores', bytes: Uint8List(0))),
+        rewards: RewardBank(
+            await Hive.openBox<int>('rewards', bytes: Uint8List(0)),
+            rules: () => const RewardRules()),
       );
     });
     tearDown(Hive.close);
@@ -142,6 +146,7 @@ void main() {
       }
       expect(find.text('Words to review'), findsOneWidget);
       expect(services.scores.best('falling', Level.easy), 5);
+      expect(services.rewards.points, 5);
 
       await tester.tap(find.text('Play again'));
       await tester.pump();

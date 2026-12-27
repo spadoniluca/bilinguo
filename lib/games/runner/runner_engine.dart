@@ -42,8 +42,7 @@ class RunnerEngine {
 
   /// Si corre sempre piu' forte, fino a un limite.
   Duration get segmentTime {
-    final (start, fastest) =
-        level == Level.easy ? (4500, 2800) : (3800, 2200);
+    final (start, fastest) = level == Level.easy ? (4500, 2800) : (3800, 2200);
     return Duration(milliseconds: max(fastest, start - 80 * gatesPassed));
   }
 

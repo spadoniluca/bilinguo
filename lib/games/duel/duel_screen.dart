@@ -115,6 +115,7 @@ class _DuelScreenState extends State<DuelScreen>
     ]);
     if (!mounted) return;
     if (_engine.winner != null) {
+      widget.services.rewards.add(_engine.reward);
       setState(() => _stage = _Stage.over);
     } else {
       _nextRound();
@@ -192,8 +193,7 @@ class _DuelScreenState extends State<DuelScreen>
           SizedBox(height: 66, child: Center(child: _buildMessage(player))),
           Expanded(
             child: _stage == _Stage.over
-                ? FittedBox(
-                    child: Text(_engine.winner == player ? '🏆' : '👏'))
+                ? FittedBox(child: Text(_engine.winner == player ? '🏆' : '👏'))
                 : _buildPictures(player),
           ),
         ],
@@ -222,7 +222,8 @@ class _DuelScreenState extends State<DuelScreen>
         text = '${picture.english}\n${picture.italian}';
         color = _engine.roundWinner == player ? gameGreen : gameInk;
       case _Stage.over:
-        text = _engine.winner == player ? 'You win!' : 'Well played!';
+        final result = _engine.winner == player ? 'You win!' : 'Well played!';
+        text = '$result\n+${widget.services.rewards.lastEarned} points';
         color = _engine.winner == player ? gameGreen : gameInk;
     }
     return FittedBox(

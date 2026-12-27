@@ -10,7 +10,8 @@ class PizzaRound {
 
 /// Regole del gioco, senza grafica.
 class PizzaEngine {
-  PizzaEngine({required List<Phrase> phrases, required this.level, Random? random})
+  PizzaEngine(
+      {required List<Phrase> phrases, required this.level, Random? random})
       : assert(phrases.isNotEmpty),
         _phrases = phrases,
         _random = random ?? Random();

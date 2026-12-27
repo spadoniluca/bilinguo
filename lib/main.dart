@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import 'core/content_repository.dart';
+import 'core/reward_bank.dart';
 import 'core/services.dart';
 import 'core/speech_service.dart';
 import 'home/home_screen.dart';
@@ -25,6 +26,8 @@ Future<void> main() async {
       content: content,
       speech: speech,
       scores: ScoreStore(await Hive.openBox<int>('scores')),
+      rewards: RewardBank(await Hive.openBox<int>('rewards'),
+          rules: () => content.book.rewards),
     ),
   ));
   unawaited(content.sync());

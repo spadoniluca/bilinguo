@@ -111,8 +111,8 @@ class _RunnerScreenState extends State<RunnerScreen>
     ]);
     if (!mounted) return;
     if (_engine.isOver) {
-      final record = widget.services.scores
-          .submit('runner', widget.level, _engine.score);
+      final record =
+          widget.services.finish('runner', widget.level, _engine.score);
       setState(() {
         _newRecord = record;
         _stage = _Stage.over;
@@ -137,6 +137,7 @@ class _RunnerScreenState extends State<RunnerScreen>
                 best: widget.services.scores.best('runner', widget.level),
                 bestStreak: _engine.bestStreak,
                 newRecord: _newRecord,
+                rewards: widget.services.rewards,
                 review: [
                   for (final w in _engine.mistakes)
                     ReviewItem(w.english, w.italian),

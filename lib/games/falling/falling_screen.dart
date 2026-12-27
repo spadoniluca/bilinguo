@@ -150,8 +150,8 @@ class _FallingScreenState extends State<FallingScreen>
     ]);
     if (!mounted) return;
     if (_engine.isOver) {
-      final record = widget.services.scores
-          .submit('falling', widget.level, _engine.score);
+      final record =
+          widget.services.finish('falling', widget.level, _engine.score);
       setState(() {
         _newRecord = record;
         _stage = _Stage.over;
@@ -172,6 +172,7 @@ class _FallingScreenState extends State<FallingScreen>
                 best: widget.services.scores.best('falling', widget.level),
                 bestStreak: _engine.bestStreak,
                 newRecord: _newRecord,
+                rewards: widget.services.rewards,
                 review: [
                   for (final p in _engine.mistakes)
                     ReviewItem(p.full, p.italian),
@@ -223,8 +224,8 @@ class _FallingScreenState extends State<FallingScreen>
     return FittedBox(
       fit: BoxFit.scaleDown,
       child: ConstrainedBox(
-        constraints: BoxConstraints(
-            maxWidth: MediaQuery.sizeOf(context).width - 32),
+        constraints:
+            BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width - 32),
         child: Column(
           children: [
             Text(_engine.phrase.italian,
@@ -237,9 +238,8 @@ class _FallingScreenState extends State<FallingScreen>
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.w900,
-                color: !feedback
-                    ? null
-                    : (_engine.isOver ? gameRed : gameGreen),
+                color:
+                    !feedback ? null : (_engine.isOver ? gameRed : gameGreen),
               ),
             ),
           ],

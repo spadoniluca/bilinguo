@@ -39,6 +39,13 @@ Se il file è rotto o manca la rete, restano le frasi di prima.
 
 Usa il motore vocale di Android e solo le voci inglesi già installate nel telefono. Nessun testo va in rete.
 
+## Minuti premio
+
+I punti di tutti i giochi si sommano e diventano minuti di telefono, che si usano dalla schermata "My minutes". Contano solo le partite finite.
+L'app tiene il conto e segna quando i minuti sono stati usati, ma non blocca e non sblocca le altre app.
+
+Le regole stanno in `phrases.json`, alla voce `rewards`, e si aggiornano come le frasi: `pointsPerMinute` (punti per un minuto) e `maxMinutesPerDay` (minuti che si possono guadagnare in un giorno).
+
 ## Lingua
 
 L'interfaccia è in inglese: anche le etichette fanno parte dell'esercizio. In italiano restano solo le traduzioni e gli aiuti.

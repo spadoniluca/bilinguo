@@ -103,8 +103,7 @@ class _TombScreenState extends State<TombScreen> {
   }
 
   void _finish() {
-    final record =
-        widget.services.scores.submit('egypt', widget.level, _engine.score);
+    final record = widget.services.finish('egypt', widget.level, _engine.score);
     setState(() {
       _newRecord = record;
       _finished = true;
@@ -125,6 +124,7 @@ class _TombScreenState extends State<TombScreen> {
             score: _engine.score,
             best: widget.services.scores.best('egypt', widget.level),
             newRecord: _newRecord,
+            rewards: widget.services.rewards,
             review: [
               for (final e in _engine.mistakes) ReviewItem(e.text, e.italian),
             ],
@@ -136,8 +136,8 @@ class _TombScreenState extends State<TombScreen> {
     }
     return Scaffold(
       backgroundColor: _stone,
-      appBar: AppBar(
-          backgroundColor: _stone, foregroundColor: _sand, title: title),
+      appBar:
+          AppBar(backgroundColor: _stone, foregroundColor: _sand, title: title),
       body: SafeArea(
         child: Column(
           children: [
@@ -176,8 +176,8 @@ class _TombScreenState extends State<TombScreen> {
   }
 
   Widget _buildHud() {
-    const style = TextStyle(
-        color: _sand, fontSize: 20, fontWeight: FontWeight.w800);
+    const style =
+        TextStyle(color: _sand, fontSize: 20, fontWeight: FontWeight.w800);
     return Row(
       children: [
         Semantics(
@@ -193,8 +193,7 @@ class _TombScreenState extends State<TombScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 10),
             child: FittedBox(
               fit: BoxFit.scaleDown,
-              child: Text(
-                  'Room ${_engine.roomNumber}/${_engine.path.length}',
+              child: Text('Room ${_engine.roomNumber}/${_engine.path.length}',
                   style: style),
             ),
           ),
@@ -253,9 +252,8 @@ class _TombScreenState extends State<TombScreen> {
   Widget _buildHelp() {
     final enigma = _engine.enigma;
     // La traduzione della frase finale sarebbe gia' la risposta.
-    final steps = enigma.kind == EnigmaKind.sentence
-        ? 1
-        : TombEngine.helpCosts.length;
+    final steps =
+        enigma.kind == EnigmaKind.sentence ? 1 : TombEngine.helpCosts.length;
     const style = TextStyle(color: _sand, fontSize: 16);
     return Column(
       children: [

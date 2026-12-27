@@ -106,6 +106,27 @@ class Picture {
       );
 }
 
+/// Quanto valgono i punti. Si cambia da `phrases.json`, senza rifare l'APK.
+class RewardRules {
+  const RewardRules({this.pointsPerMinute = 100, this.maxMinutesPerDay = 60});
+
+  final int pointsPerMinute;
+
+  /// Minuti che si possono guadagnare in un giorno.
+  final int maxMinutesPerDay;
+
+  factory RewardRules.fromJson(Map<String, dynamic> json) {
+    final rules = RewardRules(
+      pointsPerMinute: json['pointsPerMinute'] as int,
+      maxMinutesPerDay: json['maxMinutesPerDay'] as int,
+    );
+    if (rules.pointsPerMinute < 1 || rules.maxMinutesPerDay < 0) {
+      throw const FormatException('Regole dei minuti non valide');
+    }
+    return rules;
+  }
+}
+
 enum EnigmaKind { choice, symbols, code, letters, sentence }
 
 /// Un enigma della tomba: si risolve toccando le tessere nell'ordine giusto.
@@ -180,6 +201,7 @@ class PhraseBook {
     required this.words,
     required this.pictures,
     required this.enigmas,
+    this.rewards = const RewardRules(),
   });
 
   /// Immagini mostrate insieme nella sfida a due.
@@ -190,6 +212,7 @@ class PhraseBook {
   final List<Word> words;
   final List<Picture> pictures;
   final List<Enigma> enigmas;
+  final RewardRules rewards;
 
   List<Phrase> byLevel(Level level) =>
       phrases.where((p) => p.level == level).toList();
@@ -220,6 +243,9 @@ class PhraseBook {
       enigmas: (json['enigmas'] as List)
           .map((e) => Enigma.fromJson(e as Map<String, dynamic>))
           .toList(),
+      rewards: json['rewards'] == null
+          ? const RewardRules()
+          : RewardRules.fromJson(json['rewards'] as Map<String, dynamic>),
     );
     for (final level in Level.values) {
       if (book.byLevel(level).isEmpty) {

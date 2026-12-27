@@ -4,6 +4,7 @@ import '../core/content_repository.dart';
 import '../core/phrase.dart';
 import '../core/services.dart';
 import '../games/game_catalog.dart';
+import '../rewards/rewards_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.services});
@@ -25,8 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final message = switch (result) {
       SyncResult.updated => 'New phrases downloaded!',
       SyncResult.alreadyCurrent => 'You already have the latest phrases.',
-      SyncResult.failed =>
-        "Can't download new phrases. You can still play.",
+      SyncResult.failed => "Can't download new phrases. You can still play.",
     };
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(message)));
@@ -37,6 +37,13 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (_) => game.builder!.call(widget.services, _level),
     ));
     if (mounted) setState(() {}); // aggiorna il record
+  }
+
+  Future<void> _openRewards() async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => RewardsScreen(bank: widget.services.rewards),
+    ));
+    if (mounted) setState(() {});
   }
 
   @override
@@ -57,6 +64,21 @@ class _HomeScreenState extends State<HomeScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Card(
+            color: const Color(0xFFFFE3A3),
+            child: ListTile(
+              textColor: const Color(0xFF1D1B3A),
+              leading: const Text('⏱️', style: TextStyle(fontSize: 36)),
+              title: Text('${services.rewards.minutes} minutes',
+                  style: const TextStyle(
+                      fontSize: 24, fontWeight: FontWeight.w900)),
+              subtitle: Text('${services.rewards.pointsToNextMinute} points '
+                  'to the next minute'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: _openRewards,
+            ),
+          ),
+          const SizedBox(height: 12),
           SegmentedButton<Level>(
             segments: [
               for (final l in Level.values)

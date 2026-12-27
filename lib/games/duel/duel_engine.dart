@@ -14,6 +14,9 @@ class DuelEngine {
 
   static const pointsToWin = 5;
 
+  /// Punti per il salvadanaio a ogni immagine indovinata, da chiunque.
+  static const rewardPoints = 10;
+
   /// Dopo questo tempo la manche finisce senza punti.
   static const roundTime = Duration(seconds: 12);
 
@@ -40,6 +43,8 @@ class DuelEngine {
     final i = scores.indexWhere((s) => s >= pointsToWin);
     return i < 0 ? null : i;
   }
+
+  int get reward => (scores[0] + scores[1]) * rewardPoints;
 
   void next() {
     if (_deck.isEmpty) _deck.addAll([..._pictures]..shuffle(_random));

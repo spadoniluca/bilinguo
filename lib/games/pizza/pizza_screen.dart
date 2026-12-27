@@ -107,8 +107,8 @@ class _PizzaScreenState extends State<PizzaScreen>
     ]);
     if (!mounted) return;
     if (_engine.isOver) {
-      final record = widget.services.scores
-          .submit('pizza', widget.level, _engine.score);
+      final record =
+          widget.services.finish('pizza', widget.level, _engine.score);
       setState(() {
         _newRecord = record;
         _stage = _Stage.over;
@@ -248,6 +248,7 @@ class _PizzaScreenState extends State<PizzaScreen>
       best: widget.services.scores.best('pizza', widget.level),
       bestStreak: _engine.bestStreak,
       newRecord: _newRecord,
+      rewards: widget.services.rewards,
       review: [
         for (final p in _engine.mistakes) ReviewItem(p.full, p.italian),
       ],

@@ -1,5 +1,6 @@
 {
-  "version": 6,
+  "version": 7,
+  "rewards": {"pointsPerMinute": 100, "maxMinutesPerDay": 60},
   "phrases": [
     {"id": "easy-001", "level": "easy", "topic": "food", "text": "I like ___.", "answer": "pizza", "wrong": ["poop", "socks"], "it": "Mi piace la pizza."},
     {"id": "easy-002", "level": "easy", "topic": "food", "text": "I drink ___.", "answer": "milk", "wrong": ["shoes", "chairs"], "it": "Bevo il latte."},
