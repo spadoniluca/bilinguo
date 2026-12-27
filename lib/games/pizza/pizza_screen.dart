@@ -121,7 +121,7 @@ class _PizzaScreenState extends State<PizzaScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Pizza o cacca? · ${widget.level.label}')),
+      appBar: AppBar(title: Text('Pizza or Poop? · ${widget.level.label}')),
       body: SafeArea(
         child: _stage == _Stage.over ? _buildResults() : _buildGame(),
       ),
@@ -195,12 +195,12 @@ class _PizzaScreenState extends State<PizzaScreen>
 
   Widget _buildMessage() {
     if (_stage == _Stage.reading) {
-      return const Text('Pronti…', style: TextStyle(fontSize: 26));
+      return const Text('Ready…', style: TextStyle(fontSize: 26));
     }
     final text = _wasRight
         ? 'Yes! 🎉'
         : _choice == null
-            ? 'Tempo scaduto! ⏰'
+            ? "Time's up! ⏰"
             : '$_choice? No! 💩';
     return Text(
       text,

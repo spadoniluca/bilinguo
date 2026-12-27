@@ -113,15 +113,15 @@ class _TombScreenState extends State<TombScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final title = Text('La tomba del faraone · ${widget.level.label}');
+    final title = Text("The Pharaoh's Tomb · ${widget.level.label}");
     if (_finished) {
       return Scaffold(
         appBar: AppBar(title: title),
         body: SafeArea(
           child: GameResults(
             title: _engine.isEscaped
-                ? 'Sei uscito dalla tomba! 🎉'
-                : 'Le torce sono finite… 🌑',
+                ? 'You escaped the tomb! 🎉'
+                : 'Your torches went out… 🌑',
             score: _engine.score,
             best: widget.services.scores.best('egypt', widget.level),
             newRecord: _newRecord,
@@ -181,7 +181,7 @@ class _TombScreenState extends State<TombScreen> {
     return Row(
       children: [
         Semantics(
-          label: 'Torce: ${_engine.torches}',
+          label: 'Torches: ${_engine.torches}',
           excludeSemantics: true,
           child: Text(
               '🔥' * _engine.torches +
@@ -194,7 +194,7 @@ class _TombScreenState extends State<TombScreen> {
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                  'Stanza ${_engine.roomNumber}/${_engine.path.length}',
+                  'Room ${_engine.roomNumber}/${_engine.path.length}',
                   style: style),
             ),
           ),
@@ -239,7 +239,7 @@ class _TombScreenState extends State<TombScreen> {
           // Nella frase da tradurre la voce leggerebbe l'italiano.
           if (speech.isAvailable && enigma.kind != EnigmaKind.sentence)
             IconButton(
-              tooltip: 'Ascolta',
+              tooltip: 'Listen',
               color: gameInk,
               iconSize: 32,
               icon: const Icon(Icons.volume_up),
@@ -272,8 +272,8 @@ class _TombScreenState extends State<TombScreen> {
             style: TextButton.styleFrom(foregroundColor: _gold),
             onPressed: () => setState(_engine.help),
             child: Text(
-              '${_engine.helps == 0 ? 'Un aiuto' : 'La traduzione'} '
-              '(-${TombEngine.helpCosts[_engine.helps]} punti)',
+              '${_engine.helps == 0 ? 'Hint' : 'Translation'} '
+              '(-${TombEngine.helpCosts[_engine.helps]} points)',
               style: const TextStyle(fontSize: 16),
             ),
           ),
@@ -288,7 +288,7 @@ class _TombScreenState extends State<TombScreen> {
     final wide = enigma.kind == EnigmaKind.sentence;
     return Semantics(
       button: true,
-      label: 'Risposta: ${picked.join(' ')}. Tocca per togliere l\'ultima',
+      label: 'Answer: ${picked.join(' ')}. Tap to remove the last one',
       excludeSemantics: true,
       onTap: _undo,
       child: GestureDetector(
@@ -379,13 +379,13 @@ class _TombScreenState extends State<TombScreen> {
         ),
         onPressed: _next,
         child: Text(
-          _engine.isEscaped ? 'Esci dalla tomba! ☀️' : 'La porta si apre! 🚪',
+          _engine.isEscaped ? 'Escape the tomb! ☀️' : 'The door opens! 🚪',
           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
         ),
       );
     }
     return Text(
-      _showWrong ? 'No! Una torcia si spegne…' : '',
+      _showWrong ? 'No! A torch goes out…' : '',
       style: const TextStyle(
           color: _wrong, fontSize: 22, fontWeight: FontWeight.w800),
     );

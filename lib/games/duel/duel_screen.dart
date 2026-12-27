@@ -143,7 +143,7 @@ class _DuelScreenState extends State<DuelScreen>
       child: Row(
         children: [
           IconButton(
-            tooltip: 'Esci',
+            tooltip: 'Exit',
             icon: const Icon(Icons.close),
             onPressed: () => Navigator.of(context).maybePop(),
           ),
@@ -152,7 +152,7 @@ class _DuelScreenState extends State<DuelScreen>
                 ? FilledButton(
                     onPressed: _newGame,
                     child:
-                        const Text('Rivincita', style: TextStyle(fontSize: 20)),
+                        const Text('Rematch', style: TextStyle(fontSize: 20)),
                   )
                 : AnimatedBuilder(
                     animation: _clock,
@@ -164,7 +164,7 @@ class _DuelScreenState extends State<DuelScreen>
                   ),
           ),
           IconButton(
-            tooltip: 'Riascolta',
+            tooltip: 'Listen again',
             icon: const Icon(Icons.volume_up),
             onPressed: _stage == _Stage.playing ? _listen : null,
           ),
@@ -181,7 +181,7 @@ class _DuelScreenState extends State<DuelScreen>
       child: Column(
         children: [
           Semantics(
-            label: 'Punti: ${_engine.scores[player]}',
+            label: 'Points: ${_engine.scores[player]}',
             excludeSemantics: true,
             child: Text(
               '⭐' * _engine.scores[player] +
@@ -207,22 +207,22 @@ class _DuelScreenState extends State<DuelScreen>
     final String text;
     switch (_stage) {
       case _Stage.ready:
-        text = 'Pronti…';
+        text = 'Ready…';
       case _Stage.playing:
         if (_engine.blocked[player]) {
-          text = 'No! Aspetta la prossima';
+          text = 'No! Wait for the next one';
           color = gameRed;
         } else {
           // Senza voce installata la frase si legge.
           text = widget.services.speech.isAvailable
-              ? 'Ascolta! 👂'
+              ? 'Listen! 👂'
               : picture.english;
         }
       case _Stage.feedback:
         text = '${picture.english}\n${picture.italian}';
         color = _engine.roundWinner == player ? gameGreen : gameInk;
       case _Stage.over:
-        text = _engine.winner == player ? 'Hai vinto!' : 'Bella sfida!';
+        text = _engine.winner == player ? 'You win!' : 'Well played!';
         color = _engine.winner == player ? gameGreen : gameInk;
     }
     return FittedBox(

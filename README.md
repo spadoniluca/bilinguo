@@ -39,6 +39,10 @@ Se il file è rotto o manca la rete, restano le frasi di prima.
 
 Usa il motore vocale di Android e solo le voci inglesi già installate nel telefono. Nessun testo va in rete.
 
+## Lingua
+
+L'interfaccia è in inglese: anche le etichette fanno parte dell'esercizio. In italiano restano solo le traduzioni e gli aiuti.
+
 ## Dove sono le cose
 
 - `lib/core`: frasi, aggiornamento, voce, record

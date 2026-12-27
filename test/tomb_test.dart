@@ -172,13 +172,13 @@ void main() {
             home: TombScreen(services: services, level: level)));
 
         for (var room = 1; room <= 6; room++) {
-          expect(find.text('Stanza $room/6'), findsOneWidget);
+          expect(find.text('Room $room/6'), findsOneWidget);
           final enigma = book
               .enigmasByLevel(level)
               .firstWhere((e) => find.text(e.text).evaluate().isNotEmpty);
-          await tester.ensureVisible(find.textContaining('Un aiuto'));
+          await tester.ensureVisible(find.textContaining('Hint'));
           await tester.pump();
-          await tester.tap(find.textContaining('Un aiuto'));
+          await tester.tap(find.textContaining('Hint'));
           await tester.pump();
           for (final word in enigma.answer) {
             // Le tessere sono dentro un InkWell, le caselle no.
@@ -197,9 +197,9 @@ void main() {
           await tester.tap(find.byType(FilledButton));
           await tester.pumpAndSettle();
         }
-        expect(find.textContaining('Sei uscito dalla tomba!'), findsOneWidget);
+        expect(find.textContaining('You escaped the tomb!'), findsOneWidget);
         expect(services.scores.best('egypt', level), 6 * 85 + 100);
-        expect(find.text('Da ripassare'), findsNothing);
+        expect(find.text('Words to review'), findsNothing);
       });
     }
   });

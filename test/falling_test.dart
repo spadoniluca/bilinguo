@@ -123,7 +123,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(MaterialApp(
           home: FallingScreen(services: services, level: Level.easy)));
-      expect(find.text('Pronti…'), findsOneWidget);
+      expect(find.text('Ready…'), findsOneWidget);
       await tester.pump(const Duration(milliseconds: 1800));
 
       final phrase = services.content.book
@@ -138,14 +138,14 @@ void main() {
       // Poi nessun tocco: tre parole a terra e arriva la schermata finale.
       for (var i = 0; i < 1500; i++) {
         await tester.pump(const Duration(milliseconds: 50));
-        if (find.text('Gioca ancora').evaluate().isNotEmpty) break;
+        if (find.text('Play again').evaluate().isNotEmpty) break;
       }
-      expect(find.text('Da ripassare'), findsOneWidget);
+      expect(find.text('Words to review'), findsOneWidget);
       expect(services.scores.best('falling', Level.easy), 5);
 
-      await tester.tap(find.text('Gioca ancora'));
+      await tester.tap(find.text('Play again'));
       await tester.pump();
-      expect(find.text('Pronti…'), findsOneWidget);
+      expect(find.text('Ready…'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     });
 

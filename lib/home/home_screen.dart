@@ -23,10 +23,10 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!mounted) return;
     setState(() => _syncing = false);
     final message = switch (result) {
-      SyncResult.updated => 'Frasi nuove scaricate!',
-      SyncResult.alreadyCurrent => 'Hai già le frasi più recenti.',
+      SyncResult.updated => 'New phrases downloaded!',
+      SyncResult.alreadyCurrent => 'You already have the latest phrases.',
       SyncResult.failed =>
-        'Non riesco a scaricare le frasi. Puoi giocare lo stesso.',
+        "Can't download new phrases. You can still play.",
     };
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(message)));
@@ -48,7 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
             style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900)),
         actions: [
           IconButton(
-            tooltip: 'Scarica frasi nuove',
+            tooltip: 'Download new phrases',
             onPressed: _syncing ? null : _sync,
             icon: const Icon(Icons.sync),
           ),
@@ -78,9 +78,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         fontSize: 20, fontWeight: FontWeight.w800)),
                 subtitle: Text(game.tagline),
                 trailing: Text(game.builder == null
-                    ? 'In arrivo'
+                    ? 'Coming soon'
                     : game.twoPlayers
-                        ? '👥 in due'
+                        ? '👥 2 players'
                         : '🏆 ${services.scores.best(game.id, _level)}'),
                 onTap: game.builder == null ? null : () => _open(game),
               ),
@@ -88,8 +88,8 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 16),
           if (!services.speech.isAvailable)
             const Text(
-              'Voce inglese non trovata. Si installa dalle impostazioni di '
-              'Android, alla voce "Sintesi vocale", poi riapri Bilinguo.',
+              'English voice not found. Install it in the Android settings '
+              '(Text-to-speech, "Sintesi vocale"), then reopen Bilinguo.',
               textAlign: TextAlign.center,
             ),
           const SizedBox(height: 8),
@@ -98,8 +98,8 @@ class _HomeScreenState extends State<HomeScreen> {
             builder: (_, __) {
               final book = services.content.book;
               return Text(
-                '${book.phrases.length} frasi · ${book.words.length} parole · '
-                '${book.pictures.length} immagini · versione ${book.version}',
+                '${book.phrases.length} phrases · ${book.words.length} words · '
+                '${book.pictures.length} pictures · version ${book.version}',
                 textAlign: TextAlign.center,
               );
             },

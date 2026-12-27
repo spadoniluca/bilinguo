@@ -101,7 +101,7 @@ class _FallingScreenState extends State<FallingScreen>
     // Dopo un blocco del telefono le parole non saltano di colpo a terra.
     final lost = _engine.advance(seconds.clamp(0.0, 0.1));
     if (lost) {
-      _showMistake('"$needed" è caduta!');
+      _showMistake('"$needed" hit the ground!');
     } else {
       setState(() {});
     }
@@ -164,7 +164,7 @@ class _FallingScreenState extends State<FallingScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Pioggia di parole · ${widget.level.label}')),
+      appBar: AppBar(title: Text('Word Rain · ${widget.level.label}')),
       body: SafeArea(
         child: _stage == _Stage.over
             ? GameResults(
@@ -252,8 +252,8 @@ class _FallingScreenState extends State<FallingScreen>
     const dropHeight = 60.0;
     final columnWidth = box.maxWidth / FallingEngine.columnCount;
     final message = switch (_stage) {
-      _Stage.reading => 'Pronti…',
-      _Stage.feedback => _engine.isOver ? 'Finita! ☔' : 'Yes! 🎉',
+      _Stage.reading => 'Ready…',
+      _Stage.feedback => _engine.isOver ? 'Game over! ☔' : 'Yes! 🎉',
       _ => _alert,
     };
     return ClipRect(

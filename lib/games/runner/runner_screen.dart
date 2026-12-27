@@ -129,7 +129,7 @@ class _RunnerScreenState extends State<RunnerScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Corri! · ${widget.level.label}')),
+      appBar: AppBar(title: Text('Run! · ${widget.level.label}')),
       body: SafeArea(
         child: _stage == _Stage.over
             ? GameResults(

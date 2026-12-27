@@ -89,7 +89,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(MaterialApp(
           home: DuelScreen(services: services, level: Level.hard)));
-      expect(find.text('Pronti…'), findsNWidgets(2));
+      expect(find.text('Ready…'), findsNWidgets(2));
       await tester.pump(const Duration(milliseconds: 1500));
     }
 
@@ -108,13 +108,13 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 1500));
       }
-      expect(find.text('Hai vinto!'), findsOneWidget);
-      expect(tester.getCenter(find.text('Hai vinto!')).dy,
-          lessThan(tester.getCenter(find.text('Bella sfida!')).dy));
+      expect(find.text('You win!'), findsOneWidget);
+      expect(tester.getCenter(find.text('You win!')).dy,
+          lessThan(tester.getCenter(find.text('Well played!')).dy));
 
-      await tester.tap(find.text('Rivincita'));
+      await tester.tap(find.text('Rematch'));
       await tester.pump();
-      expect(find.text('Pronti…'), findsNWidgets(2));
+      expect(find.text('Ready…'), findsNWidgets(2));
       await tester.pumpWidget(const SizedBox());
     });
 
@@ -128,7 +128,7 @@ void main() {
       expect(find.textContaining(italian), findsNWidgets(2));
       await tester.pump(const Duration(milliseconds: 2200));
       await tester.pump();
-      expect(find.text('Pronti…'), findsNWidgets(2));
+      expect(find.text('Ready…'), findsNWidgets(2));
       await tester.pumpWidget(const SizedBox());
     });
   });

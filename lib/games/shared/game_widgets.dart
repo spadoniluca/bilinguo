@@ -26,7 +26,7 @@ class GameHud extends StatelessWidget {
     return Row(
       children: [
         Semantics(
-          label: 'Vite: $lives',
+          label: 'Lives: $lives',
           excludeSemantics: true,
           child: Text('❤️' * lives + '🖤' * (maxLives - lives),
               style: const TextStyle(fontSize: 22)),
@@ -55,7 +55,7 @@ class GameResults extends StatelessWidget {
     required this.score,
     required this.best,
     this.bestStreak,
-    this.title = 'Partita finita',
+    this.title = 'Game over',
     required this.newRecord,
     required this.review,
     required this.speech,
@@ -78,7 +78,7 @@ class GameResults extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
-        Text(newRecord ? '$title\nNuovo record! 🏆' : title,
+        Text(newRecord ? '$title\nNew record! 🏆' : title,
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800)),
         Text('$score',
@@ -86,18 +86,18 @@ class GameResults extends StatelessWidget {
             style: const TextStyle(fontSize: 72, fontWeight: FontWeight.w900)),
         Text(
             bestStreak == null
-                ? 'Record: $best'
-                : 'Serie migliore: $bestStreak   ·   Record: $best',
+                ? 'Best: $best'
+                : 'Best streak: $bestStreak   ·   Best: $best',
             textAlign: TextAlign.center),
         const SizedBox(height: 24),
         FilledButton(
           onPressed: onReplay,
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(60)),
-          child: const Text('Gioca ancora', style: TextStyle(fontSize: 20)),
+          child: const Text('Play again', style: TextStyle(fontSize: 20)),
         ),
         const SizedBox(height: 24),
         if (review.isNotEmpty)
-          const Text('Da ripassare',
+          const Text('Words to review',
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
         for (final item in review)
           ListTile(
@@ -106,7 +106,7 @@ class GameResults extends StatelessWidget {
             subtitle: Text(item.italian),
             trailing: speech.isAvailable
                 ? IconButton(
-                    tooltip: 'Ascolta',
+                    tooltip: 'Listen',
                     icon: const Icon(Icons.volume_up),
                     onPressed: () => speech.say(item.english),
                   )
